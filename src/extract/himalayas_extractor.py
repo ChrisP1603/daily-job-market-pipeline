@@ -1,36 +1,57 @@
 import requests
 
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+from src.utils.logger import setup_logger
+
+logger = setup_logger(__name__)
+
 BASE_URL = "https://himalayas.app/jobs/api"
 
+def create_session():
+    """
+    Create an HTTP session with retry logic.
+    """
+
+    retry_strategy = Retry(
+        total=3,
+        backoff_factor=2,
+        status_forcelist=[429, 500, 502, 503, 504],
+        allowed_methods=["GET"],
+        respect_retry_after_header=True
+    )
+
+    adapter = HTTPAdapter(
+        max_retries=retry_strategy
+    )
+
+    session = requests.Session()
+
+    session.mount("https://", adapter)
+
+    return session
 
 def fetch_jobs_page(limit=20, cursor=None):
     """
     Fetch one page of jobs from the Himalayas API.
-
-    Args:
-        limit (int): Number of jobs to retrieve.
-        cursor (str | None): Cursor for pagination.
-
-    Returns:
-        dict: API response containing jobs and pagination metadata.
     """
 
-    params = {
-        "limit": limit
-    }
+    params = {"limit": limit}
 
     if cursor:
         params["cursor"] = cursor
 
-    response = requests.get(
-        BASE_URL,
-        params=params,
-        timeout=30
-    )
+    with create_session() as session:
 
-    response.raise_for_status()
+        response = session.get(
+            BASE_URL,
+            params=params,
+            timeout=30
+        )
 
-    return response.json()
+        response.raise_for_status()
+
+        return response.json()
 
 def fetch_all_jobs(max_pages=3, limit=20):
     """
@@ -64,9 +85,10 @@ def fetch_all_jobs(max_pages=3, limit=20):
                 all_jobs.append(job)
                 seen_guids.add(guid)
 
-        print(
-            f"Page {page + 1}: "
-            f"{len(jobs)} jobs received"
+        logger.info(
+            "Page %s: %s jobs received",
+            page + 1,
+            len(jobs)
         )
 
         cursor = data.get("nextCursor")

@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+from src.utils.logger import setup_logger
 
+logger = setup_logger(__name__)
 
 def save_raw_jobs(jobs):
     """
@@ -34,6 +36,10 @@ def save_raw_jobs(jobs):
             indent=2
         )
 
-    print(f"Saved {len(jobs)} jobs to {output_path}")
+    logger.info(
+        "Saved %s jobs to %s",
+        len(jobs),
+        output_path
+    )
 
     return output_path
