@@ -1,0 +1,52 @@
+import logging
+
+from src.extract.himalayas_extractor import fetch_all_jobs
+from src.utils.raw_storage import save_raw_jobs
+from src.load.snowflake_loader import load_jobs_to_snowflake
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+
+def run_pipeline():
+
+    logger.info("Starting Daily Job Market Pipeline")
+
+    # STEP 1: Extract jobs from Himalayas API
+    logger.info("Starting extraction")
+
+    jobs = fetch_all_jobs(
+        max_pages=3,
+        limit=20
+    )
+
+    logger.info("Extracted %s jobs", len(jobs))
+
+    if not jobs:
+        logger.warning("No jobs extracted. Pipeline stopped.")
+        return
+
+    # STEP 2: Save raw jobs locally
+    logger.info("Saving raw JSON data")
+
+    file_path = save_raw_jobs(jobs)
+
+    logger.info("Raw data saved to %s", file_path)
+
+    # STEP 3: Load jobs into Snowflake
+    logger.info("Starting Snowflake loading")
+
+    loaded_count = load_jobs_to_snowflake(file_path)
+
+    logger.info("Loaded %s jobs into Snowflake", loaded_count)
+
+    logger.info("Daily Job Market Pipeline completed successfully")
+
+
+if __name__ == "__main__":
+    run_pipeline()
