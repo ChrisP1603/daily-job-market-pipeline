@@ -3,14 +3,16 @@ import logging
 from src.extract.himalayas_extractor import fetch_all_jobs
 from src.utils.raw_storage import save_raw_jobs
 from src.load.snowflake_loader import load_jobs_to_snowflake
+from src.utils.logger import setup_logger
 
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s"
-)
+# Configure application logger
+logger = setup_logger(__name__)
 
-logger = logging.getLogger(__name__)
+# Reduce unnecessary third-party logging
+logging.getLogger("snowflake").setLevel(logging.WARNING)
+logging.getLogger("urllib3").setLevel(logging.WARNING)
+logging.getLogger("requests").setLevel(logging.WARNING)
 
 
 def run_pipeline():

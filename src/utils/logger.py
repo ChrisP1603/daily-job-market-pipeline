@@ -11,6 +11,9 @@ def setup_logger(name):
 
     logger.setLevel(logging.INFO)
 
+    # Prevent logs from propagating to parent loggers
+    logger.propagate = False
+
     if not logger.handlers:
 
         handler = logging.StreamHandler(sys.stdout)
