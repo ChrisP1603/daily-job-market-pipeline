@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_himalayas_jobs
+    description: >
+      Staging model containing structured job postings
+      extracted from the Himalayas API.
+
+    columns:
+      - name: job_id
+        description: "Unique identifier of a job within its source."
+        data_tests:
+          - not_null
+
+      - name: batch_id
+        description: "Identifier of the extraction batch."
+        data_tests:
+          - not_null
+
+      - name: source
+        description: "Source of the job posting."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['himalayas']
+
+      - name: job_title
+        description: "Title of the advertised position."
+
+      - name: company_name
+        description: "Company publishing the job posting."
+
+      - name: published_at
+        description: "Job publication date converted from Unix timestamp."

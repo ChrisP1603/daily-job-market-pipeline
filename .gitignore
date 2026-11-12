@@ -6,6 +6,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-dbt/
 venv/
 env/
 
@@ -22,10 +23,19 @@ data/raw/
 data/processed/
 *.parquet
 
-# dbt
-target/
-dbt_packages/
-logs/
+# dbt generated artifacts
+**/target/
+**/logs/
+**/dbt_packages/
+
+# dbt temporary demo files
+**/demo_backup/
+
+# Local dbt credentials
+profiles.yml
+
+# Python cache
+__pycache__/
 
 # Airflow
 airflow.db

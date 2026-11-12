@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: himalayas
+    description: "Raw job postings extracted from the Himalayas API."
+
+    database: JOB_MARKET_DB
+    schema: RAW
+
+    tables:
+      - name: job_postings
+        identifier: JOB_POSTINGS
+        description: "Raw job postings stored as JSON in Snowflake."
