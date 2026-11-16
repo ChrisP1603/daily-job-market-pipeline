@@ -1,0 +1,37 @@
+
+version: 2
+
+models:
+  - name: mart_salary_analysis
+    description: >
+      Aggregated salary statistics grouped by currency
+      and salary period. Only jobs with available salary
+      information are included.
+
+    columns:
+      - name: currency
+        description: "Currency of the advertised salary."
+        data_tests:
+          - not_null
+
+      - name: salary_period
+        description: "Salary payment period, such as annual or hourly."
+        data_tests:
+          - not_null
+
+      - name: total_jobs_with_salary
+        description: "Number of jobs with at least one salary bound."
+        data_tests:
+          - not_null
+
+      - name: jobs_with_min_salary
+        description: "Number of jobs with a minimum salary."
+
+      - name: jobs_with_max_salary
+        description: "Number of jobs with a maximum salary."
+
+      - name: avg_min_salary
+        description: "Average of available minimum salaries."
+
+      - name: avg_max_salary
+        description: "Average of available maximum salaries."

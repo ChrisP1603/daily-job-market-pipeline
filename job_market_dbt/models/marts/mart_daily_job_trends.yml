@@ -1,0 +1,35 @@
+
+version: 2
+
+models:
+  - name: mart_daily_job_trends
+    description: >
+      Daily statistics of job postings based on their
+      publication date, including companies and salary availability.
+
+    columns:
+      - name: publication_date
+        description: "Date when the jobs were published."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_jobs
+        description: "Number of distinct jobs published on this date."
+        data_tests:
+          - not_null
+
+      - name: total_companies
+        description: "Number of distinct companies publishing jobs."
+        data_tests:
+          - not_null
+
+      - name: jobs_with_salary
+        description: "Number of jobs with published salary information."
+        data_tests:
+          - not_null
+
+      - name: salary_transparency_pct
+        description: "Percentage of jobs with available salary information."
+        data_tests:
+          - not_null

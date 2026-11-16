@@ -1,0 +1,31 @@
+
+version: 2
+
+models:
+  - name: mart_jobs_by_company
+    description: >
+      Aggregated job posting statistics by company,
+      including total jobs and salary availability.
+
+    columns:
+      - name: company_slug
+        description: "Unique identifier of each company."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_name
+        description: "Name of the company."
+
+      - name: total_jobs
+        description: "Number of distinct job postings per company."
+        data_tests:
+          - not_null
+
+      - name: jobs_with_salary
+        description: "Number of jobs with published salary information."
+        data_tests:
+          - not_null
+
+      - name: latest_job_published_at
+        description: "Publication timestamp of the latest job."

@@ -1,0 +1,20 @@
+
+version: 2
+
+models:
+  - name: mart_jobs_by_seniority
+    description: >
+      Aggregated number of job postings by seniority level.
+      A job can belong to multiple seniority levels.
+
+    columns:
+      - name: seniority
+        description: "Seniority level of the job posting."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_jobs
+        description: "Number of distinct job postings for this seniority."
+        data_tests:
+          - not_null
