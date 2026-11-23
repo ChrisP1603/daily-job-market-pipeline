@@ -42,6 +42,14 @@ airflow.db
 airflow.cfg
 airflow-webserver.pid
 
+# Airflow local files
+airflow/config/
+airflow/logs/
+airflow/plugins/
+airflow/.env
+
+!airflow/dbt/profiles.yml
+
 # IDE
 .vscode/
 .idea/

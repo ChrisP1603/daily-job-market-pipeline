@@ -1,0 +1,20 @@
+
+job_market_dbt:
+  target: dev
+
+  outputs:
+    dev:
+      type: snowflake
+
+      account: IDNNKKN-CH78011
+      user: JOB_MARKET_SERVICE
+      role: JOB_MARKET_DBT_ROLE
+
+      warehouse: JOB_MARKET_WH
+      database: JOB_MARKET_DB
+      schema: STAGING
+
+      threads: 2
+
+      private_key_path: /tmp/snowflake_keys/job_market_private.p8
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_KEY_PASSPHRASE') }}"
