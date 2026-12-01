@@ -202,7 +202,7 @@ The scheduler requires the Docker services to be running. In the local developme
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/ChrisP1603/daily-job-market-pipeline.git
 cd daily-job-market-pipeline
 ```
 
