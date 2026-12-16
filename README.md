@@ -286,6 +286,26 @@ The three-task Airflow execution completed in approximately 1 minute and 25 seco
 
 These results represent validated development runs, not a continuous production benchmark.
 
+## Pipeline Screenshots
+
+### Apache Airflow — Successful DAG Execution
+
+All three Airflow tasks completed successfully: extraction and loading, dbt transformations, and data quality testing.
+
+![Apache Airflow DAG](docs/images/airflow-dag.png)
+
+### Snowflake — Raw Job Postings
+
+Job postings extracted from the Himalayas API and loaded into the Snowflake RAW schema.
+
+![Snowflake Query Results](docs/images/snowflake-results.png)
+
+### dbt — Data Quality Tests
+
+All 23 dbt tests passed successfully, validating the quality of the transformed datasets.
+
+![dbt Test Results](docs/images/dbt-tests.png)
+
 ## Engineering Considerations
 
 The project demonstrates:
